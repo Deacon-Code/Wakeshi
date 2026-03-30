@@ -1,0 +1,31 @@
+.markets-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+.markets-title {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  letter-spacing: 0.06em;
+  color: var(--text-1);
+}
+.markets-sub { font-size: 0.875rem; margin-top: 0.25rem; }
+
+.markets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.markets-empty {
+  padding: 4rem;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 640px) {
+  .markets-header { flex-direction: column; gap: 0.5rem; }
+  .markets-meta { text-align: left; }
+}

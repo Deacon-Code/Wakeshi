@@ -1,0 +1,236 @@
+/* ── Design tokens ─────────────────────────────────────────────────── */
+:root {
+  --black:       #0a0a0a;
+  --surface-1:   #111111;
+  --surface-2:   #181818;
+  --surface-3:   #222222;
+  --border:      #2a2a2a;
+  --border-hi:   #3a3a3a;
+
+  --gold:        #c9a84c;
+  --gold-dim:    #8a6e2f;
+  --gold-bright: #e8c46a;
+  --gold-glow:   rgba(201, 168, 76, 0.15);
+
+  --green:       #3ecf8e;
+  --red:         #f04747;
+  --blue:        #5b9bd5;
+
+  --text-1:      #f0ece4;
+  --text-2:      #9a9080;
+  --text-3:      #5a5248;
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-mono:    "IBM Plex Mono", monospace;
+  --font-body:    "Libre Franklin", sans-serif;
+
+  --radius:      4px;
+  --radius-lg:   8px;
+  --transition:  150ms ease;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+body {
+  background: var(--black);
+  color: var(--text-1);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-bright); }
+
+button { cursor: pointer; font-family: var(--font-mono); }
+
+input, select, textarea {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  padding: 0.6rem 0.875rem;
+  width: 100%;
+  transition: border-color var(--transition);
+  outline: none;
+}
+input:focus, select:focus {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 2px var(--gold-glow);
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface-1); }
+::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 3px; }
+
+/* ── Utility classes ───────────────────────────────────────────────── */
+.mono { font-family: var(--font-mono); }
+.gold { color: var(--gold); }
+.green { color: var(--green); }
+.red { color: var(--red); }
+.dim { color: var(--text-2); }
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ── Btn ───────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: all var(--transition);
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 600;
+}
+.btn-gold:hover { background: var(--gold-bright); }
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-hi);
+  color: var(--text-1);
+}
+.btn-outline:hover { border-color: var(--gold-dim); color: var(--gold); }
+.btn-ghost {
+  background: transparent;
+  border: none;
+  color: var(--text-2);
+  padding: 0.4rem 0.75rem;
+}
+.btn-ghost:hover { color: var(--text-1); }
+.btn-yes {
+  background: rgba(62, 207, 142, 0.15);
+  border: 1px solid rgba(62, 207, 142, 0.3);
+  color: var(--green);
+}
+.btn-yes:hover { background: rgba(62, 207, 142, 0.25); }
+.btn-no {
+  background: rgba(240, 71, 71, 0.12);
+  border: 1px solid rgba(240, 71, 71, 0.25);
+  color: var(--red);
+}
+.btn-no:hover { background: rgba(240, 71, 71, 0.22); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Card ──────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+}
+.card-tight { padding: 0.875rem; }
+
+/* ── Page wrapper ──────────────────────────────────────────────────── */
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ── Stat block ────────────────────────────────────────────────────── */
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1;
+}
+.stat-value.lg {
+  font-size: 2rem;
+}
+
+/* ── Divider ───────────────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+
+/* ── Badge ─────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-open { background: rgba(62,207,142,0.12); color: var(--green); }
+.badge-closed { background: rgba(90,82,72,0.3); color: var(--text-2); }
+.badge-resolved { background: rgba(91,155,213,0.15); color: var(--blue); }
+
+/* ── Toast ─────────────────────────────────────────────────────────── */
+.toast-wrap {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.toast {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  min-width: 240px;
+  animation: slideUp 0.2s ease;
+}
+.toast.success { border-left: 3px solid var(--green); }
+.toast.error   { border-left: 3px solid var(--red); }
+.toast.info    { border-left: 3px solid var(--gold); }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Spinner ───────────────────────────────────────────────────────── */
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border-hi);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Noise texture overlay ─────────────────────────────────────────── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.018;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .page { padding: 1rem; }
+}

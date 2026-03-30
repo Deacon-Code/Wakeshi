@@ -1,0 +1,112 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: fadeIn 0.15s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--surface-1);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 460px;
+  animation: slideUp 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.modal-question {
+  font-size: 0.875rem;
+  color: var(--text-2);
+  line-height: 1.5;
+  padding: 0.75rem;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  border-left: 2px solid var(--gold-dim);
+}
+
+.modal-prob-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-position-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.modal-pos-btn {
+  padding: 0.75rem;
+  font-size: 0.85rem;
+  transition: all var(--transition);
+}
+.btn-yes.selected {
+  background: rgba(62,207,142,0.25);
+  border-color: var(--green);
+  box-shadow: 0 0 12px rgba(62,207,142,0.15);
+}
+.btn-no.selected {
+  background: rgba(240,71,71,0.22);
+  border-color: var(--red);
+  box-shadow: 0 0 12px rgba(240,71,71,0.12);
+}
+
+.modal-amount-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.modal-amount-input-wrap { position: relative; }
+.modal-currency {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+.modal-quick-btns {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.modal-footer-stats {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  font-size: 0.8rem;
+}
+.modal-footer-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.modal-footer-stats .mono { font-size: 0.85rem; }
